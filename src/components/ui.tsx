@@ -313,13 +313,16 @@ export function Modal({
   );
 }
 
-export function ModalActions({ onCancel, submitLabel, busy, disabled }: { onCancel: () => void; submitLabel: string; busy?: boolean; disabled?: boolean }) {
+/** `compact`: botones a la derecha y de tamaño medio, como en el modal de proveedores. */
+export function ModalActions({ onCancel, submitLabel, busy, disabled, compact }: { onCancel: () => void; submitLabel: string; busy?: boolean; disabled?: boolean; compact?: boolean }) {
+  const grow = compact ? undefined : "flex-1";
+  const size = compact ? "md" : "lg";
   return (
-    <div className="flex gap-3 pt-4">
-      <Button type="button" variant="ghost" size="lg" className="flex-1" onClick={onCancel}>
+    <div className={cx("flex gap-3 pt-4", compact && "justify-end")}>
+      <Button type="button" variant="ghost" size={size} className={grow} onClick={onCancel}>
         Cancelar
       </Button>
-      <Button type="submit" size="lg" className="flex-1" disabled={busy || disabled}>
+      <Button type="submit" size={size} className={grow} disabled={busy || disabled}>
         {busy ? "Guardando…" : submitLabel}
       </Button>
     </div>

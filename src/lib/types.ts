@@ -1,6 +1,8 @@
 export type Rol = "ADMINISTRADOR" | "WEDDING_PLANNER";
 export type EstadoBoda = "BORRADOR" | "ACTIVA" | "REALIZADA" | "CANCELADA";
 export type TipoServicio = "BANQUETE" | "MUSICA" | "FOTOGRAFIA" | "FLORES" | "LUGAR" | "OTRO";
+/** Tipos del diseño. PASTELERIA, DECORACION y MODA aún no existen en el enum del backend. */
+export type TipoServicioUI = TipoServicio | "PASTELERIA" | "DECORACION" | "MODA";
 export type EstadoPago = "PENDIENTE" | "PAGADO" | "VENCIDO";
 export type EstadoTarea = "PENDIENTE" | "EN_PROCESO" | "COMPLETADA";
 export type PrioridadTarea = "ALTA" | "MEDIA" | "BAJA";

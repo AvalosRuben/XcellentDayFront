@@ -16,7 +16,6 @@ export default function LoginForm() {
   const [correo, setCorreo] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [olvido, setOlvido] = useState(false);
   const [sending, setSending] = useState(false);
 
   // Solo se aceptan rutas internas para evitar redirecciones abiertas
@@ -53,10 +52,9 @@ export default function LoginForm() {
         <AuthField label="Correo electrónico" type="email" autoComplete="email" placeholder="tu@email.com" value={correo} onChange={(e) => setCorreo(e.target.value)} required />
         <AuthField label="Contraseña" type="password" autoComplete="current-password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required />
         <div className="text-right">
-          <button type="button" onClick={() => setOlvido((o) => !o)} aria-expanded={olvido} className="text-[13px] text-black/60 hover:text-black">
+          <Link href="/recuperar" className="text-[13px] text-black/60 hover:text-black">
             ¿Olvidaste tu contraseña?
-          </button>
-          {olvido ? <p className="mt-2 text-left text-[13px] text-black/60">Pide al administrador de tu equipo que restablezca tu contraseña.</p> : null}
+          </Link>
         </div>
         <button disabled={sending || !correo || !password} className="h-12 bg-black text-[15px] font-medium tracking-[0.5px] text-white hover:bg-black/85 disabled:bg-black/40">
           {sending ? "Entrando…" : "Continuar planeando"}

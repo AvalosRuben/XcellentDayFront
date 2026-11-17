@@ -1,4 +1,4 @@
-import type { EstadoBoda, EstadoPago, EstadoRSVP, EstadoTarea, PrioridadTarea, TipoServicio } from "./types";
+import type { EstadoBoda, EstadoPago, EstadoRSVP, EstadoTarea, PrioridadTarea, TipoServicio, TipoServicioUI } from "./types";
 
 const mxn = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
 const mxnEntero = new Intl.NumberFormat("es-MX", {
@@ -55,10 +55,10 @@ export function diasTexto(dias: number) {
   return dias > 0 ? `en ${dias} días` : `hace ${-dias} días`;
 }
 
-/** 5512345678 → 55 1234 5678 */
+/** 5512345678 → +52 55 1234 5678 (el backend guarda 10 dígitos de México) */
 export function telefono(t: string | null | undefined) {
   if (!t) return null;
-  return /^\d{10}$/.test(t) ? `${t.slice(0, 2)} ${t.slice(2, 6)} ${t.slice(6)}` : t;
+  return /^\d{10}$/.test(t) ? `+52 ${t.slice(0, 2)} ${t.slice(2, 6)} ${t.slice(6)}` : t;
 }
 
 export function iniciales(nombre: string | undefined) {
@@ -98,11 +98,26 @@ export const PRIORIDAD: Record<PrioridadTarea, string> = {
   BAJA: "Baja",
 };
 
-export const TIPO_SERVICIO: Record<TipoServicio, string> = {
+/** En el orden de las tarjetas del diseño. */
+export const TIPO_SERVICIO: Record<TipoServicioUI, string> = {
   LUGAR: "Venue",
-  BANQUETE: "Catering",
   FOTOGRAFIA: "Fotografía",
+  BANQUETE: "Catering",
   MUSICA: "Música",
   FLORES: "Flores",
+  PASTELERIA: "Pastelería",
+  DECORACION: "Decoración",
+  MODA: "Moda",
   OTRO: "Otro",
 };
+
+/** Tipos que el backend acepta hoy. */
+export const TIPOS_API: TipoServicio[] = ["LUGAR", "FOTOGRAFIA", "BANQUETE", "MUSICA", "FLORES", "OTRO"];
+
+/**
+ * shortcut: los tipos solo del diseño se guardan como OTRO y vuelven como «Otro» al recargar;
+ * eliminar cuando el enum TipoServicio del backend incluya PASTELERIA, DECORACION y MODA.
+ */
+export function tipoParaApi(t: TipoServicioUI): TipoServicio {
+  return (TIPOS_API as string[]).includes(t) ? (t as TipoServicio) : "OTRO";
+}
