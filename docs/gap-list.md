@@ -31,13 +31,13 @@ was down, so a visual check is still pending),
 | Item | Status | Notes |
 |------|--------|-------|
 | 1. Spacing of Pagos, Invitados, provider modal, landing | partly done / blocked | Pagos and Invitados match by code reading; visual check pending. Provider modal fixed. Landing: no frame exported. |
-| 2. Landing imagery | blocked | No landing frame in `design/` and `public/` has no images. Need the hero and gallery photos exported to `public/`. |
+| 2. Landing imagery | done | Owner supplied the hero and gallery photos: `public/hero-mesa.jpg`, `agenda.jpg`, `flor.jpg`, rendered with `next/image`. No landing frame yet, so layout is unchanged. |
 | 3. 8 provider types | done | See [technical-approach.md](technical-approach.md#provider-types). |
 | 4. `/recuperar` | done | Form plus confirmation state, no backend call. |
-| 5. `/terminos`, `/privacidad` | done (placeholder copy) | Pages exist with a visible "pending legal review" notice. The legal text must come from the owner. |
+| 5. `/terminos`, `/privacidad` | done (draft copy) | Full draft text (LFPDPPP for privacy). A visible notice says it is pending legal review. |
 | 6. Pareja modal fields | no change | See table above. |
 | 7. Page 2 frames without a route | blocked | Only 8 frames were exported and all map to existing routes. Need the remaining Page 2 frames (or Figma access) to know if any are missing. |
 
 ## Housekeeping
 
-- `design/signup` and `design/signup.jpeg` are the same file (39138 bytes). Left as is; the owner can delete one.
+- `design/` is local reference only and is in `.gitignore`. The duplicate `design/signup` was deleted.
