@@ -64,7 +64,8 @@ Reuse before building. All of these live in `src/components/`:
 
 The design has 8 types, each with an icon and a colour set (`bar`, `soft`, `badge`, `ink`):
 Venue, Fotografía, Catering, Música, Flores, Pastelería, Decoración, Moda (plus "Otro" as a
-fallback). Add a new type in `TIPO_SERVICIO` (`lib/format.ts`) and `SERVICIO`
+fallback). The colours for Pastelería, Decoración and Moda are approximate: they were estimated
+from the tinted JPEG, not read from Figma. Correct them when Figma access returns. Add a new type in `TIPO_SERVICIO` (`lib/format.ts`) and `SERVICIO`
 (`components/servicio.tsx`) together.
 
 ## Accessibility (never cut)
