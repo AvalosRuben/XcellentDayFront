@@ -52,6 +52,7 @@ const FOOTER = [
   { t: "Empresa", l: ["Sobre nosotros", "Blog", "Contacto"] },
   { t: "Legal", l: ["Privacidad", "Términos", "Cookies"] },
 ];
+const LEGAL: Record<string, string> = { Privacidad: "/privacidad", Términos: "/terminos" };
 
 /*
  * Las fotografías del diseño (hero y la galería) no se pudieron exportar desde Figma todavía.
@@ -199,7 +200,13 @@ export default function Landing() {
             {FOOTER.map((c) => (
               <div key={c.t} className="flex flex-col gap-3">
                 <p className="text-xs font-medium tracking-[0.1em] uppercase">{c.t}</p>
-                {c.l.map((l) => <span key={l} className="text-xs text-black/50">{l}</span>)}
+                {c.l.map((l) =>
+                  LEGAL[l] ? (
+                    <Link key={l} href={LEGAL[l]} className="text-xs text-black/50 hover:text-black">{l}</Link>
+                  ) : (
+                    <span key={l} className="text-xs text-black/50">{l}</span>
+                  ),
+                )}
               </div>
             ))}
           </div>

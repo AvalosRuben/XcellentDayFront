@@ -51,7 +51,8 @@ export default function RegistroForm() {
         <AuthField label="Confirmar contraseña" type="password" autoComplete="new-password" placeholder="••••••••" value={form.password_confirmacion} onChange={set("password_confirmacion")} error={error?.errores.find((x) => x.campo === "")?.mensaje} />
         <p className="text-[13px] leading-[20.8px] text-black/50">
           Mínimo 8 caracteres, una mayúscula y un número. Al crear una cuenta, aceptas nuestros{" "}
-          <span className="text-sand">Términos y Condiciones</span> y <span className="text-sand">Política de Privacidad</span>.
+          <Link href="/terminos" className="text-sand underline-offset-2 hover:underline">Términos y Condiciones</Link> y{" "}
+          <Link href="/privacidad" className="text-sand underline-offset-2 hover:underline">Política de Privacidad</Link>.
         </p>
         <button disabled={sending} className="mt-5 h-12 bg-black text-[15px] font-medium tracking-[0.5px] text-white hover:bg-black/85 disabled:bg-black/40">
           {sending ? "Creando cuenta…" : "Empezar a planear"}
