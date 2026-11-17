@@ -6,12 +6,13 @@ import { EllipsisVertical, Mail, Phone, Plus, Search, User } from "lucide-react"
 import { SERVICIO, ServicioBadge, ServicioIcon } from "@/components/servicio";
 import { Button, Empty, Loading, Modal, ModalActions, Notice, PageHeader, SelectField, TextAreaField, TextField, cx } from "@/components/ui";
 import { ApiError, api } from "@/lib/api";
-import { TIPO_SERVICIO, telefono } from "@/lib/format";
-import type { Proveedor, TipoServicio } from "@/lib/types";
+import { TIPOS_API, TIPO_SERVICIO, telefono, tipoParaApi } from "@/lib/format";
+import type { Proveedor, TipoServicio, TipoServicioUI } from "@/lib/types";
 import { useApi } from "@/lib/use-api";
 
-type Form = { nombre: string; tipo_servicio: TipoServicio | ""; nombre_contacto: string; telefono: string; correo: string; notas: string };
+type Form = { nombre: string; tipo_servicio: TipoServicioUI | ""; nombre_contacto: string; telefono: string; correo: string; notas: string };
 const VACIO: Form = { nombre: "", tipo_servicio: "", nombre_contacto: "", telefono: "", correo: "", notas: "" };
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 type Aviso = { tone: "success" | "warning" | "danger"; text: string; desactivar?: Proveedor };
 
 export default function ProveedoresView() {
@@ -98,7 +99,7 @@ export default function ProveedoresView() {
           className="h-9 rounded-[10px] border border-black/20 bg-white px-3 text-sm sm:w-56"
         >
           <option value="">Todos los servicios</option>
-          {Object.entries(TIPO_SERVICIO).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          {TIPOS_API.map((k) => <option key={k} value={k}>{TIPO_SERVICIO[k]}</option>)}
         </select>
       </div>
 
@@ -215,11 +216,13 @@ function ProveedorModal({ proveedor, onClose, onSaved }: { proveedor: Proveedor 
   const [form, setForm] = useState<Form>(VACIO);
   const [err, setErr] = useState<ApiError | null>(null);
   const [busy, setBusy] = useState(false);
+  const [faltan, setFaltan] = useState<Partial<Record<keyof Form, string>>>({});
   const [abiertoPara, setAbiertoPara] = useState<Proveedor | "nuevo" | null>(null);
 
   if (proveedor !== abiertoPara) {
     setAbiertoPara(proveedor);
     setErr(null);
+    setFaltan({});
     setForm(
       proveedor && proveedor !== "nuevo"
         ? {
@@ -236,9 +239,16 @@ function ProveedorModal({ proveedor, onClose, onSaved }: { proveedor: Proveedor 
 
   async function submit(e: FormEvent) {
     e.preventDefault();
+    // El diseño marca contacto, teléfono y correo como obligatorios; el backend los acepta vacíos.
+    const f: typeof faltan = {};
+    if (!form.nombre_contacto.trim()) f.nombre_contacto = "Escribe el nombre del contacto";
+    if (form.telefono.length !== 10) f.telefono = "Escribe un teléfono de 10 dígitos";
+    if (!EMAIL.test(form.correo.trim())) f.correo = "Escribe un correo válido";
+    setFaltan(f);
+    if (Object.keys(f).length) return;
     setBusy(true);
     setErr(null);
-    const body = { ...form, tipo_servicio: form.tipo_servicio || null };
+    const body = { ...form, tipo_servicio: form.tipo_servicio ? tipoParaApi(form.tipo_servicio) : null };
     try {
       if (nuevo) await api("/proveedores", { method: "POST", body });
       else if (proveedor) await api(`/proveedores/${proveedor.id}`, { method: "PUT", body });
@@ -267,13 +277,13 @@ function ProveedorModal({ proveedor, onClose, onSaved }: { proveedor: Proveedor 
           {Object.entries(TIPO_SERVICIO).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </SelectField>
         <TextField label="Nombre del proveedor *" placeholder="Ej: Fotografía Momentos" value={form.nombre} onChange={set("nombre")} error={err?.campo("nombre")} />
-        <TextField label="Nombre del contacto" placeholder="Ej: Juan Pérez" value={form.nombre_contacto} onChange={set("nombre_contacto")} error={err?.campo("nombre_contacto")} />
+        <TextField label="Nombre del contacto *" placeholder="Ej: Juan Pérez" value={form.nombre_contacto} onChange={set("nombre_contacto")} error={faltan.nombre_contacto ?? err?.campo("nombre_contacto")} />
         <div className="grid gap-4 sm:grid-cols-2">
-          <TextField label="Teléfono" placeholder="5512345678" inputMode="numeric" maxLength={10} value={form.telefono} onChange={(e) => setForm({ ...form, telefono: e.target.value.replace(/\D/g, "") })} error={err?.campo("telefono")} />
-          <TextField label="Correo electrónico" type="email" placeholder="contacto@ejemplo.com" value={form.correo} onChange={set("correo")} error={err?.campo("correo")} />
+          <TextField label="Teléfono *" placeholder="55 1234 5678" inputMode="numeric" maxLength={10} value={form.telefono} onChange={(e) => setForm({ ...form, telefono: e.target.value.replace(/\D/g, "") })} error={faltan.telefono ?? err?.campo("telefono")} />
+          <TextField label="Correo electrónico *" type="email" placeholder="contacto@ejemplo.com" value={form.correo} onChange={set("correo")} error={faltan.correo ?? err?.campo("correo")} />
         </div>
         <TextAreaField label="Notas o detalles adicionales" placeholder="Información adicional sobre el proveedor..." value={form.notas} onChange={set("notas")} />
-        <ModalActions onCancel={onClose} submitLabel={nuevo ? "Guardar proveedor" : "Guardar cambios"} busy={busy} />
+        <ModalActions onCancel={onClose} submitLabel={nuevo ? "Guardar proveedor" : "Guardar cambios"} busy={busy} compact />
       </form>
     </Modal>
   );
