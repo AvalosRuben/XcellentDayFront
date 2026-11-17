@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
 
@@ -54,13 +55,6 @@ const FOOTER = [
 ];
 const LEGAL: Record<string, string> = { Privacidad: "/privacidad", Términos: "/terminos" };
 
-/*
- * Las fotografías del diseño (hero y la galería) no se pudieron exportar desde Figma todavía.
- * Los bloques <Foto> reservan su lugar y proporción; reemplázalos por <Image> cuando estén en /public.
- */
-function Foto({ className, label }: { className: string; label: string }) {
-  return <div role="img" aria-label={label} className={`bg-gradient-to-br ${className}`} />;
-}
 
 export default function Landing() {
   return (
@@ -97,7 +91,7 @@ export default function Landing() {
             </div>
           </div>
           <div className="relative pb-12 pl-12">
-            <Foto label="Mesa de banquete iluminada para una boda" className="aspect-[584/600] w-full from-[#1b2a6b] via-[#2c48c9] to-[#0d1640]" />
+            <Image src="/hero-mesa.jpg" alt="Mesa de banquete iluminada para una boda" width={1168} height={1200} preload sizes="(min-width: 1024px) 584px, 100vw" className="aspect-[584/600] w-full object-cover" />
             <div className="absolute bottom-0 left-0 size-32 bg-sand-soft" aria-hidden />
           </div>
         </section>
@@ -122,8 +116,8 @@ export default function Landing() {
             ))}
           </div>
           <div className="grid gap-8 md:grid-cols-2">
-            <Foto label="Agenda de bodas sobre una manta" className="aspect-[612/400] from-[#d8cfc4] via-[#b9a58f] to-[#8a6b4f]" />
-            <Foto label="Flor blanca sobre tela de seda" className="aspect-[612/400] from-[#f4efe9] via-[#ece5dc] to-[#e2d8cc]" />
+            <Image src="/agenda.jpg" alt="Agenda de bodas sobre una canasta tejida" width={1200} height={800} sizes="(min-width: 768px) 612px, 100vw" className="aspect-[612/400] w-full object-cover" />
+            <Image src="/flor.jpg" alt="Flor blanca sobre tela de seda" width={1200} height={800} sizes="(min-width: 768px) 612px, 100vw" className="aspect-[612/400] w-full object-cover" />
           </div>
         </section>
 

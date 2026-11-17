@@ -55,7 +55,7 @@ Current mocked screens:
 | Route | Missing endpoint | Behaviour |
 |-------|------------------|-----------|
 | `/recuperar` | password reset request (e.g. `POST /api/auth/recuperar`) | Shows the confirmation state locally and tells the user no email is sent yet. |
-| `/terminos`, `/privacidad` | none (static) | Placeholder copy pending legal review. |
+| `/terminos`, `/privacidad` | none (static) | Draft copy pending legal review. |
 
 ## Provider types
 
@@ -78,7 +78,7 @@ Run these for every slice (CI runs the same):
 npm run lint && npm run build
 ```
 
-Then `npm run dev` and compare each changed route against its frame in `design/`. Routes that
+Then `npm run dev` and compare each changed route against its frame in `design/` (local only, git-ignored). Routes that
 call the API need the backend: `docker compose up` in the backend repo
 (admin: `admin@xcellentday.com` / `Admin12345`).
 
