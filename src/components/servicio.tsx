@@ -4,7 +4,10 @@ import { TIPO_SERVICIO } from "@/lib/format";
 import type { TipoServicioUI } from "@/lib/types";
 import { cx } from "./ui";
 
-/** Colores por tipo de servicio, muestreados del diseño de Figma (tarjetas de proveedores). */
+/**
+ * Colores por tipo de servicio, muestreados del diseño de Figma (tarjetas de proveedores).
+ * PASTELERIA, DECORACION y MODA son aproximados: se estimaron del JPEG exportado, no de Figma.
+ */
 export const SERVICIO: Record<TipoServicioUI, { icon: LucideIcon; bar: string; soft: string; badge: string; ink: string }> = {
   LUGAR: { icon: Sparkles, bar: "#e8dcc2", soft: "rgb(232 220 194 / 0.3)", badge: "rgb(232 220 194 / 0.85)", ink: "#80796b" },
   FOTOGRAFIA: { icon: Camera, bar: "#d6d6d6", soft: "#efefef", badge: "#dbdbdb", ink: "#767676" },
