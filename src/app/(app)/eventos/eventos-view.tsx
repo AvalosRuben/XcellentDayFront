@@ -120,10 +120,19 @@ function EventoCard({ boda: b }: { boda: Boda }) {
   const href = borrador ? `/eventos/nuevo?borrador=${b.id}` : `/eventos/${b.id}`;
   const fechaBoda = b.fecha ?? b.datos_borrador?.evento?.fecha ?? null;
   return (
-    <Card className="flex flex-col gap-[46px] p-6">
+    <Card className="flex flex-col gap-[46px] p-6 transition-colors hover:border-black focus-within:border-black">
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-2">
-          <h2 className="truncate font-display text-[22px] leading-[22px] font-semibold">{nombreBoda(b)}</h2>
+          <h2 className="truncate font-display text-[22px] leading-[22px] font-semibold">
+            {/* El ::after cubre toda la tarjeta: cualquier clic en ella abre el evento */}
+            <Link
+              href={href}
+              aria-label={borrador ? `Continuar registro de ${nombreBoda(b)}` : undefined}
+              className="outline-none after:absolute after:inset-0 after:rounded-[10px]"
+            >
+              {nombreBoda(b)}
+            </Link>
+          </h2>
           <p className="flex items-center gap-2 text-[13px] text-black/60">
             <CalendarDays className="size-3.5" aria-hidden />
             {fecha(fechaBoda)}
@@ -151,9 +160,6 @@ function EventoCard({ boda: b }: { boda: Boda }) {
           </div>
           <ProgressBar value={b.progreso ?? 0} label={`Progreso de ${nombreBoda(b)}`} />
         </div>
-        <Link href={href} className="h-9 rounded-lg px-4 py-2 text-sm font-medium text-black/70 hover:bg-black/5">
-          {borrador ? "Continuar registro →" : "Ver detalles →"}
-        </Link>
       </div>
     </Card>
   );
